@@ -10,6 +10,8 @@ on:
 
 permissions:
   contents: read
+  # deploy-pages busca el artefacto github-pages con la API de Actions.
+  actions: read
   pages: write
   id-token: write
 
