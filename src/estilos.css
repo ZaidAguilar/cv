@@ -1,0 +1,253 @@
+@import 'tailwindcss';
+
+/*
+ * Colores y medidas en variables: para cambiar el diseño basta con tocar este bloque.
+ * El tema oscuro solo cambia los valores, no las reglas.
+ */
+@custom-variant dark (&:where([data-tema='oscuro'], [data-tema='oscuro'] *));
+
+:root {
+  --fondo: #f8fafc;
+  --superficie: #ffffff;
+  --texto: #0f172a;
+  --tenue: #475569;
+  --borde: #e2e8f0;
+  --acento: #1d4ed8;
+  --acento-suave: #dbeafe;
+  --enfoque: #2563eb;
+  --ancho-pagina: 72rem;
+  --radio: 0.75rem;
+  color-scheme: light;
+}
+
+:root[data-tema='oscuro'] {
+  --fondo: #0b1120;
+  --superficie: #111a2e;
+  --texto: #e2e8f0;
+  --tenue: #a3b1c6;
+  --borde: #23304a;
+  --acento: #93c5fd;
+  --acento-suave: #1e3a5f;
+  --enfoque: #93c5fd;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+  }
+  a {
+    color: var(--acento);
+    text-underline-offset: 0.2em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--enfoque);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .solo-lectores {
+    @apply sr-only;
+  }
+  .saltar {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10 focus:px-4 focus:py-2;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+  }
+  .pagina {
+    @apply mx-auto px-5 py-8 sm:px-8 sm:py-12;
+    max-width: var(--ancho-pagina);
+  }
+  .barra {
+    @apply mb-10 flex flex-wrap items-center justify-between gap-3;
+  }
+  .selector-idioma,
+  .acciones {
+    @apply flex items-center gap-2;
+  }
+  .boton {
+    @apply inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center px-3 text-sm font-medium no-underline transition-colors;
+    background: var(--superficie);
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+  }
+  .boton:hover {
+    border-color: var(--acento);
+  }
+  .boton-idioma[aria-current='page'] {
+    background: var(--acento-suave);
+    border-color: var(--acento);
+    color: var(--texto);
+  }
+  .nombre {
+    @apply text-4xl font-bold tracking-tight sm:text-5xl;
+  }
+  .puesto {
+    @apply mt-2 text-lg font-medium sm:text-xl;
+    color: var(--acento);
+  }
+  .contacto {
+    @apply mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm not-italic;
+    color: var(--tenue);
+  }
+  .cuerpo {
+    @apply mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)];
+  }
+  .cuerpo:focus {
+    outline: none;
+  }
+  .principal,
+  .lateral {
+    @apply flex flex-col gap-10;
+  }
+  .proyectos {
+    @apply lg:col-span-2;
+  }
+  .titulo-seccion {
+    @apply mb-4 border-b pb-2 text-sm font-semibold tracking-widest uppercase;
+    border-color: var(--borde);
+    color: var(--tenue);
+  }
+  .lista-entradas {
+    @apply flex flex-col gap-7;
+  }
+  .entrada-titulo {
+    @apply text-lg font-semibold;
+  }
+  .entrada-detalle,
+  .tenue,
+  .nota {
+    color: var(--tenue);
+  }
+  .entrada-detalle {
+    @apply text-sm;
+  }
+  .logros {
+    @apply mt-2 list-disc space-y-1 pl-5;
+  }
+  .etiquetas {
+    @apply mt-3 flex flex-wrap gap-1.5;
+  }
+  .etiquetas li {
+    @apply px-2 py-0.5 text-xs font-medium;
+    background: var(--acento-suave);
+    border-radius: 999px;
+  }
+  .lista-simple {
+    @apply list-disc space-y-1 pl-5;
+  }
+  .grupos {
+    @apply flex flex-col gap-3;
+  }
+  .grupos dt {
+    @apply font-semibold;
+  }
+  .grupos-en-linea > div {
+    @apply flex justify-between gap-4;
+  }
+  .nota {
+    @apply mb-5 text-sm;
+  }
+  .rejilla-proyectos {
+    @apply grid gap-5 sm:grid-cols-2 lg:grid-cols-3;
+  }
+  .rejilla-proyectos > li {
+    @apply flex;
+  }
+  .tarjeta {
+    @apply flex w-full flex-col gap-3 p-5;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+  }
+  .tarjeta-encabezado {
+    @apply flex flex-wrap items-baseline justify-between gap-2;
+  }
+  .tarjeta .etiquetas {
+    @apply mt-auto pt-2;
+  }
+  .estado {
+    @apply px-2 py-0.5 text-xs font-semibold;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    color: var(--tenue);
+  }
+  .pie {
+    @apply mt-16 border-t pt-6 text-sm;
+    border-color: var(--borde);
+    color: var(--tenue);
+  }
+}
+
+/* Impresión y "Guardar como PDF": blanco y negro, sin botones, una columna ancha. */
+@media print {
+  @page {
+    margin: 1.4cm 1.5cm;
+  }
+  :root,
+  :root[data-tema='oscuro'] {
+    --fondo: #fff;
+    --superficie: #fff;
+    --texto: #000;
+    --tenue: #333;
+    --borde: #bbb;
+    --acento: #000;
+    --acento-suave: #fff;
+    color-scheme: light;
+  }
+  html {
+    font-size: 10.5pt;
+  }
+  .no-imprimir {
+    display: none !important;
+  }
+  .pagina {
+    padding: 0;
+    max-width: none;
+  }
+  .cuerpo {
+    margin-top: 1.25rem;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    column-gap: 2rem;
+    row-gap: 1.5rem;
+  }
+  .proyectos {
+    grid-column: span 2 / span 2;
+    break-before: auto;
+  }
+  .rejilla-proyectos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .entrada,
+  .tarjeta {
+    break-inside: avoid;
+  }
+  .tarjeta {
+    padding: 0.6rem 0.75rem;
+  }
+  .etiquetas li {
+    border: 1px solid var(--borde);
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

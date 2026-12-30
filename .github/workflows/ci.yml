@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: Lint, tipos, pruebas y build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Node 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Dependencias
+        run: npm ci --no-fund --no-audit
+
+      - name: Lint (ESLint)
+        run: npm run lint
+
+      - name: Pruebas (Vitest, incluye accesibilidad y datos privados)
+        run: npm test
+
+      - name: Build con la ruta de GitHub Pages
+        run: npm run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+
+      - name: Revisar que salieron las tres páginas
+        run: |
+          for idioma in es en pt; do
+            test -s "dist/sitio/$idioma/index.html" || { echo "::error::Falta $idioma/index.html"; exit 1; }
+            grep -q 'Content-Security-Policy' "dist/sitio/$idioma/index.html" || { echo "::error::$idioma sin política de seguridad"; exit 1; }
+          done

@@ -1,0 +1,41 @@
+name: autoria
+
+# Revisa que cada commit salga a nombre del autor del proyecto:
+# sin coautorías, sin líneas de "generado con" y sin otros autores.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  autoria:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Revisar autor y mensajes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            RANGO="$HEAD"
+          else
+            RANGO="$BASE..$HEAD"
+          fi
+          FALLA=0
+          for c in $(git rev-list --no-merges $RANGO); do
+            AUTOR="$(git log -1 --format='%an <%ae>' "$c")"
+            case "$AUTOR" in
+              *ZaidAguilar*|*"Zaid Aguilar"*|*"dependabot[bot]"*) ;;
+              *) echo "::error::$c tiene un autor no permitido: $AUTOR"; FALLA=1 ;;
+            esac
+            if git log -1 --format=%B "$c" | grep -qiE '^(co-authored-by:|cl[a]ude-session:)|generated with \[?cl[a]ude|generado con cl[a]ude|cl[a]ude\.ai/code'; then
+              echo "::error::$c tiene una línea de coautoría o de 'generado con' en el mensaje"; FALLA=1
+            fi
+          done
+          exit $FALLA
