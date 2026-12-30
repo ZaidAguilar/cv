@@ -1,0 +1,56 @@
+name: publicar
+
+# Publica el sitio en GitHub Pages en cada cambio a main, solo cuando la variable
+# del repositorio PUBLICAR_SITIO vale "si" (Settings > Secrets and variables > Actions > Variables).
+# Mientras no exista, el job se salta y no falla.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: vars.PUBLICAR_SITIO == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci --no-fund --no-audit
+
+      - name: Pruebas antes de publicar
+        run: npm test
+
+      - name: Ruta de Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build
+        run: npm run build
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/sitio
+
+      - name: Publicar
+        id: despliegue
+        uses: actions/deploy-pages@v4
