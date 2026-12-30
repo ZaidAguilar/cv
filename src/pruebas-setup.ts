@@ -5,6 +5,6 @@ import { afterEach } from 'vitest'
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
-  document.documentElement.removeAttribute('data-tema')
+  for (const atributo of ['data-tema', 'data-texto', 'data-contraste']) document.documentElement.removeAttribute(atributo)
   localStorage.clear()
 })

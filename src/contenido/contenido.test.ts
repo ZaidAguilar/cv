@@ -25,6 +25,12 @@ describe('contenido del CV', () => {
     }
   })
 
+  it.each(IDIOMAS)('%s tiene entre 3 y 4 cifras clave, las mismas que el español', (idioma) => {
+    expect(textos[idioma].destacados.length).toBeGreaterThanOrEqual(3)
+    expect(textos[idioma].destacados.length).toBeLessThanOrEqual(4)
+    expect(textos[idioma].destacados).toHaveLength(textos.es.destacados.length)
+  })
+
   it('cada idioma está traducido de verdad (no se copió el español)', () => {
     expect(textos.en.perfil).not.toBe(textos.es.perfil)
     expect(textos.pt.perfil).not.toBe(textos.es.perfil)

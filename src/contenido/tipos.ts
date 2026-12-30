@@ -67,9 +67,24 @@ export interface Textos {
     }
     trailhead: string
     notaProyectos: string
+    destacados: string
+    accesibilidad: {
+      boton: string
+      tamanoTexto: string
+      tamanos: { normal: string; grande: string; 'muy-grande': string }
+      altoContraste: string
+    }
+    cierre: { titulo: string; texto: string }
     pie: string
   }
+  /** Rol en pocas palabras; va grande bajo el nombre. */
   puesto: string
+  /** Tecnologías principales, en una línea. */
+  enfoque: string
+  /** Credencial que distingue el perfil; se muestra como insignia. */
+  credencial: string
+  /** Tres o cuatro cifras para leer en segundos (Ley de Miller: pocas y en bloques). */
+  destacados: readonly { valor: string; etiqueta: string }[]
   ubicacion: string
   perfil: string
   experiencia: Record<

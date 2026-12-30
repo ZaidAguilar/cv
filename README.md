@@ -4,6 +4,7 @@ Sitio estático con mi currículum en **español, inglés y portugués**, más u
 
 - Una URL por idioma: `/es/`, `/en/` y `/pt/`. La raíz manda al idioma del navegador.
 - Botón para cambiar entre tema claro y oscuro (recuerda la elección).
+- Opciones de **accesibilidad**: tamaño de texto y alto contraste (también respeta las preferencias del sistema).
 - Botón **Descargar PDF**: abre la impresión del navegador con una hoja de estilo pensada para papel; ahí se elige "Guardar como PDF".
 
 ## Estado
@@ -45,7 +46,8 @@ Los ajustes de publicación (URL pública y si se indexa en buscadores) están e
 | Stack | React 19, TypeScript estricto, Vite 8 y Tailwind CSS 4 |
 | Render | Cada idioma se genera como HTML estático en el build (`scripts/prerender.ts` con `react-dom/server`) y React solo hidrata los botones. Carga rápido y se lee sin JavaScript |
 | i18n | Textos tipados por idioma, URL por idioma, `lang` en el documento, `hreflang` y elección automática según el navegador |
-| Accesibilidad | HTML semántico, enlace para saltar al contenido, foco visible, botones de 44 px, `aria-current` en el idioma, respeto a `prefers-reduced-motion`. Las pruebas corren axe-core en los tres idiomas |
+| Accesibilidad | WCAG 2.2 AA: tamaño de texto, alto contraste, teclado completo, foco visible, botones de 44 px y lectores de pantalla. Las pruebas revisan el contraste de cada color y corren axe-core en los tres idiomas. Detalle en [`docs/UX.md`](docs/UX.md) |
+| Diseño | Aplica las Leyes de UX que tienen sentido en un CV; la tabla está en [`docs/UX.md`](docs/UX.md) |
 | SEO | Título y descripción por idioma, canonical, Open Graph, JSON-LD de `Person`, `robots.txt` y `sitemap.xml` (este solo si se permite indexar) |
 | Seguridad | Content Security Policy sin `unsafe-inline`: el build calcula el hash SHA-256 de cada script en línea. Sin dependencias en el navegador más allá de React |
 | Tema | Claro y oscuro con variables CSS; un script mínimo en el `<head>` evita el parpadeo del tema equivocado |
