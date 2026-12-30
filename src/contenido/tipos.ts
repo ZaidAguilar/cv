@@ -4,7 +4,7 @@ export type Idioma = (typeof IDIOMAS)[number]
 /** Año y mes en formato AAAA-MM. */
 export type Mes = `${number}-${number}`
 
-export type IdPuesto = 'eviden' | 'grupo-salinas' | 'neoris'
+export type IdPuesto = 'ine' | 'salesforce' | 'schneider' | 'eviden' | 'concepto-movil' | 'grupo-salinas' | 'neoris'
 export type IdProyecto = 'ruta-cero' | 'avanza' | 'super-ahorro' | 'servicios-piloto' | 'responde'
 export type EstadoProyecto = 'beta' | 'mvp' | 'piloto'
 export type NivelIdioma = 'nativo' | 'B2' | 'B1'
@@ -14,11 +14,12 @@ export interface DatosBase {
   nombre: string
   nombreCompleto: string
   contacto: {
-    /** Se muestra solo si no es null. */
+    /** Cada dato se muestra solo si no es null. */
     correo: string | null
     github: string
     linkedin: string | null
   }
+  /** En el orden en que se muestran: primero los actuales, luego por fecha de salida. */
   experiencia: readonly {
     id: IdPuesto
     empresa: string
@@ -26,12 +27,8 @@ export interface DatosBase {
     fin: Mes | null
     tecnologias: readonly string[]
   }[]
-  educacion: readonly {
-    institucion: string
-    inicio: Mes
-    fin: Mes
-  }[]
-  frameworks: readonly { grupo: string; items: readonly string[] }[]
+  educacion: readonly { institucion: string; inicio: number; fin: number }[]
+  certificaciones: readonly { nombre: string; fecha: Mes }[]
   idiomas: readonly { codigo: Idioma; nivel: NivelIdioma }[]
   proyectos: readonly {
     id: IdProyecto
@@ -64,20 +61,28 @@ export interface Textos {
       experiencia: string
       educacion: string
       habilidades: string
-      frameworks: string
+      certificaciones: string
       idiomas: string
       proyectos: string
     }
+    trailhead: string
     notaProyectos: string
     pie: string
   }
   puesto: string
   ubicacion: string
   perfil: string
-  experiencia: Record<IdPuesto, { rol: string; lugar: string; modalidad: string; logros: readonly string[] }>
+  experiencia: Record<
+    IdPuesto,
+    {
+      rol: string
+      lugar: string
+      /** Modalidad o área, si aplica: "Honorarios", "Área de biometría (Lebentech)". */
+      detalle: string | null
+      logros: readonly string[]
+    }
+  >
   educacion: readonly { titulo: string; lugar: string }[]
-  habilidades: readonly string[]
-  /** Nombre de cada grupo de frameworks, en el mismo orden que en los datos base. */
-  gruposFrameworks: readonly string[]
+  habilidades: readonly { grupo: string; items: readonly string[] }[]
   proyectos: Record<IdProyecto, { resumen: string; destacado: string }>
 }

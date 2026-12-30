@@ -27,9 +27,9 @@ export function App({ idioma, rutaBase = '/' }: Props) {
               <p>{t.perfil}</p>
             </Seccion>
             <Experiencia idioma={idioma} t={t} />
-            <Educacion idioma={idioma} t={t} />
+            <Educacion t={t} />
           </div>
-          <Lateral t={t} />
+          <Lateral idioma={idioma} t={t} />
           <Proyectos t={t} />
         </main>
         <footer className="pie no-imprimir">

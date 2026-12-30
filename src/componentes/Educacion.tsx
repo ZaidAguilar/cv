@@ -1,8 +1,7 @@
-import { base, type Idioma, type Textos } from '../contenido'
-import { formatearPeriodo } from '../fechas'
+import { base, type Textos } from '../contenido'
 import { Seccion } from './Seccion'
 
-export function Educacion({ idioma, t }: { idioma: Idioma; t: Textos }) {
+export function Educacion({ t }: { t: Textos }) {
   return (
     <Seccion id="educacion" titulo={t.ui.secciones.educacion}>
       <ul className="lista-entradas">
@@ -16,7 +15,8 @@ export function Educacion({ idioma, t }: { idioma: Idioma; t: Textos }) {
                 <span aria-hidden="true"> · </span>
                 {texto?.lugar}
                 <span aria-hidden="true"> · </span>
-                <time dateTime={estudio.inicio}>{formatearPeriodo(estudio.inicio, estudio.fin, idioma, t.ui.actual)}</time>
+                <time dateTime={String(estudio.inicio)}>{estudio.inicio}</time> –{' '}
+                <time dateTime={String(estudio.fin)}>{estudio.fin}</time>
               </p>
             </li>
           )

@@ -35,7 +35,12 @@ export function datosEstructurados(idioma: Idioma, urlPublica: string): Record<s
     address: { '@type': 'PostalAddress', addressLocality: 'Ciudad de México', addressCountry: 'MX' },
     alumniOf: base.educacion.map((e) => ({ '@type': 'CollegeOrUniversity', name: e.institucion })),
     knowsLanguage: base.idiomas.map((i) => LOCALES[i.codigo]),
-    knowsAbout: base.frameworks.flatMap((g) => g.items),
+    knowsAbout: t.habilidades.flatMap((g) => g.items),
+    hasCredential: base.certificaciones.map((c) => ({
+      '@type': 'EducationalOccupationalCredential',
+      name: c.nombre,
+      dateCreated: c.fecha,
+    })),
     sameAs: [base.contacto.github, base.contacto.linkedin].filter((u): u is string => u !== null),
   }
 }

@@ -159,8 +159,18 @@
   .grupos dt {
     @apply font-semibold;
   }
-  .grupos-en-linea > div {
-    @apply flex justify-between gap-4;
+  .lista-certificaciones {
+    @apply flex flex-col gap-2;
+  }
+  .lista-certificaciones li {
+    @apply flex flex-col;
+  }
+  .lista-certificaciones time,
+  .nota-lateral {
+    @apply text-sm;
+  }
+  .nota-lateral {
+    @apply mt-3 font-medium;
   }
   .nota {
     @apply mb-5 text-sm;

@@ -58,7 +58,7 @@ Los ajustes de publicación (URL pública y si se indexa en buscadores) están e
 
 Publicar deja el CV visible para cualquiera que tenga el link.
 
-1. Decidir los datos de contacto en `src/contenido/base.ts` (hoy: correo y GitHub; no se muestra teléfono ni dirección).
+1. Decidir los datos de contacto en `src/contenido/base.ts` (hoy: correo, LinkedIn y GitHub; no se muestra teléfono ni dirección).
 2. Decidir `indexable` en `src/sitio.ts`: `false` (solo quien tenga el link) o `true` (aparece en buscadores).
 3. GitHub Pages en un repositorio privado requiere un plan de pago de GitHub. Con el plan gratuito hay que hacer el repositorio público.
 4. En **Settings > Pages**, elegir **GitHub Actions** como fuente.
