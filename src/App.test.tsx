@@ -6,7 +6,7 @@ import { renderToString } from 'react-dom/server'
 import { act } from 'react'
 import { App } from './App'
 import { base, IDIOMAS, textos } from './contenido'
-import { LLAVE_TEMA } from './tema'
+import { LLAVE_CONTRASTE, LLAVE_TEMA, LLAVE_TEXTO } from './tema'
 
 describe('página del CV', () => {
   it.each(IDIOMAS)('en %s muestra nombre, secciones y los cinco proyectos', (idioma) => {
@@ -36,6 +36,48 @@ describe('página del CV', () => {
     expect(document.documentElement.dataset.tema).toBe('oscuro')
     expect(localStorage.getItem(LLAVE_TEMA)).toBe('oscuro')
     expect(screen.getByRole('button', { name: textos.es.ui.temaClaro })).toBeInTheDocument()
+  })
+
+  it('lo primero que alcanza el teclado es el enlace para saltar al contenido', async () => {
+    render(<App idioma="es" />)
+    await userEvent.setup().tab()
+    expect(screen.getByRole('link', { name: textos.es.ui.saltarAlContenido })).toHaveFocus()
+  })
+
+  it.each(IDIOMAS)('en %s muestra cuatro cifras clave al inicio y cierra con el contacto', (idioma) => {
+    const t = textos[idioma]
+    render(<App idioma={idioma} />)
+    const destacados = screen.getByRole('region', { name: t.ui.destacados })
+    expect(within(destacados).getAllByRole('listitem')).toHaveLength(t.destacados.length)
+    const cierre = screen.getByRole('region', { name: t.ui.cierre.titulo })
+    expect(within(cierre).getByRole('link', { name: /LinkedIn/ })).toHaveAttribute('href', base.contacto.linkedin)
+  })
+
+  it('el panel de accesibilidad cambia el tamaño del texto y lo recuerda', async () => {
+    const usuario = userEvent.setup()
+    const a = textos.es.ui.accesibilidad
+    render(<App idioma="es" />)
+    await usuario.click(screen.getByText(a.boton))
+    const grande = screen.getByRole('button', { name: a.tamanos['muy-grande'] })
+    await usuario.click(grande)
+    expect(document.documentElement.dataset.texto).toBe('muy-grande')
+    expect(localStorage.getItem(LLAVE_TEXTO)).toBe('muy-grande')
+    expect(grande).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: a.tamanos.normal })).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('el interruptor de alto contraste se puede usar con el teclado', async () => {
+    const usuario = userEvent.setup()
+    const a = textos.en.ui.accesibilidad
+    render(<App idioma="en" />)
+    await usuario.click(screen.getByText(a.boton))
+    const interruptor = screen.getByRole('switch', { name: a.altoContraste })
+    expect(interruptor).toHaveAttribute('aria-checked', 'false')
+    interruptor.focus()
+    await usuario.keyboard('{Enter}')
+    expect(interruptor).toHaveAttribute('aria-checked', 'true')
+    expect(document.documentElement.dataset.contraste).toBe('alto')
+    expect(localStorage.getItem(LLAVE_CONTRASTE)).toBe('alto')
   })
 
   it('el botón de PDF abre la impresión del navegador', async () => {

@@ -1,4 +1,6 @@
 import { textos, type Idioma } from './contenido'
+import { Cierre } from './componentes/Cierre'
+import { Destacados } from './componentes/Destacados'
 import { Educacion } from './componentes/Educacion'
 import { Encabezado } from './componentes/Encabezado'
 import { Experiencia } from './componentes/Experiencia'
@@ -22,6 +24,7 @@ export function App({ idioma, rutaBase = '/' }: Props) {
       <div className="pagina">
         <Encabezado idioma={idioma} t={t} rutaBase={rutaBase} />
         <main id="contenido" tabIndex={-1} className="cuerpo">
+          <Destacados t={t} />
           <div className="principal">
             <Seccion id="perfil" titulo={t.ui.secciones.perfil}>
               <p>{t.perfil}</p>
@@ -33,7 +36,8 @@ export function App({ idioma, rutaBase = '/' }: Props) {
           <Proyectos t={t} />
         </main>
         <footer className="pie no-imprimir">
-          <p>{t.ui.pie}</p>
+          <Cierre t={t} />
+          <p className="pie-nota">{t.ui.pie}</p>
         </footer>
       </div>
     </>
