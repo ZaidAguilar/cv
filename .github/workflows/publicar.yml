@@ -40,7 +40,7 @@ jobs:
 
       - name: Ruta de Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Build
         run: npm run build
