@@ -14,9 +14,15 @@ describe('contenido del CV', () => {
     }
   })
 
-  it.each(IDIOMAS)('%s tiene un nombre por cada grupo de frameworks y por cada estudio', (idioma) => {
-    expect(textos[idioma].gruposFrameworks).toHaveLength(base.frameworks.length)
+  it.each(IDIOMAS)('%s tiene los mismos grupos de habilidades y estudios que el español', (idioma) => {
     expect(textos[idioma].educacion).toHaveLength(base.educacion.length)
+    expect(textos[idioma].habilidades.map((g) => g.items.length)).toEqual(textos.es.habilidades.map((g) => g.items.length))
+  })
+
+  it.each(IDIOMAS)('%s tiene los mismos logros por puesto que el español', (idioma) => {
+    for (const puesto of base.experiencia) {
+      expect(textos[idioma].experiencia[puesto.id].logros).toHaveLength(textos.es.experiencia[puesto.id].logros.length)
+    }
   })
 
   it('cada idioma está traducido de verdad (no se copió el español)', () => {
@@ -28,19 +34,20 @@ describe('contenido del CV', () => {
     }
   })
 
-  it('la experiencia va de la más reciente a la más antigua', () => {
-    const inicios = base.experiencia.map((p) => p.inicio)
-    expect([...inicios].sort().reverse()).toEqual(inicios)
+  it('la experiencia muestra primero los puestos actuales y luego por fecha de salida', () => {
+    const fines = base.experiencia.map((p) => p.fin ?? '9999-12')
+    expect([...fines].sort().reverse()).toEqual(fines)
   })
 
   it('cada fecha es AAAA-MM válida y ningún periodo termina antes de empezar', () => {
-    const periodos = [...base.experiencia, ...base.educacion]
-    for (const { inicio, fin } of periodos) {
+    for (const { inicio, fin } of base.experiencia) {
       expect(inicio).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/)
       if (fin) {
         expect(fin).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/)
         expect(fin >= inicio).toBe(true)
       }
     }
+    for (const { fecha } of base.certificaciones) expect(fecha).toMatch(/^\d{4}-(0[1-9]|1[0-2])$/)
+    for (const { inicio, fin } of base.educacion) expect(fin).toBeGreaterThanOrEqual(inicio)
   })
 })

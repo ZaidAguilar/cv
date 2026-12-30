@@ -17,8 +17,12 @@ export function Experiencia({ idioma, t }: { idioma: Idioma; t: Textos }) {
                 <time dateTime={puesto.inicio}>{formatearPeriodo(puesto.inicio, puesto.fin, idioma, t.ui.actual)}</time>
                 <span aria-hidden="true"> · </span>
                 {texto.lugar}
-                <span aria-hidden="true"> · </span>
-                {texto.modalidad}
+                {texto.detalle && (
+                  <>
+                    <span aria-hidden="true"> · </span>
+                    {texto.detalle}
+                  </>
+                )}
               </p>
               <ul className="logros">
                 {texto.logros.map((logro) => (
